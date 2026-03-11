@@ -12,6 +12,28 @@
 
 
 
+// export const getUser = () => {
+//   try {
+//     const user = localStorage.getItem("user");
+//     return user ? JSON.parse(user) : null;
+//   } catch {
+//     return null;
+//   }
+// };
+
+// export const isAdmin = () => {
+//   const user = getUser();
+//   return user && user.role === "ADMIN";
+// };
+
+// export const isStaff = () => {
+//   const user = getUser();
+//   return user && user.role === "STAFF";
+// };
+
+
+
+
 export const getUser = () => {
   try {
     const user = localStorage.getItem("user");
@@ -23,10 +45,10 @@ export const getUser = () => {
 
 export const isAdmin = () => {
   const user = getUser();
-  return user && user.role === "ADMIN";
+  return user?.role?.toLowerCase() === "admin";
 };
 
 export const isStaff = () => {
   const user = getUser();
-  return user && user.role === "STAFF";
+  return user?.role?.toLowerCase() === "staff";
 };
